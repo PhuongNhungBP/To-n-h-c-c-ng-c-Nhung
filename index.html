@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Học Toán lớp 2 cùng cô Nhung – Trường TH&THCS Phước An</title>
+<style>
+:root{--ink:#26345b;--pink:#ff82ad;--yellow:#ffd66b;--blue:#78c9f5;--mint:#8be0c1;--purple:#b6a0ff;--paper:#fffdf8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:"Trebuchet MS",system-ui,sans-serif;background:linear-gradient(180deg,#dff5ff 0%,#fff3fa 48%,#fff9df 100%);min-height:100vh}
+header{padding:22px 5vw 28px;background:linear-gradient(120deg,#7bcdf6,#a99aff 55%,#ff9fbd);color:white;position:relative;overflow:hidden}
+header:before,header:after{content:"☁️";position:absolute;font-size:64px;opacity:.6;top:8px}header:before{left:4%}header:after{right:5%;top:42px}
+.brand{max-width:1200px;margin:auto;position:relative;z-index:1}.brandline{display:flex;align-items:center;gap:14px}.mascot{font-size:56px;background:#fff9;border-radius:24px;padding:8px;box-shadow:0 7px 0 #6e8fd0}.brand h1{font-size:clamp(23px,4vw,38px);margin:0;text-shadow:0 3px 0 #7b83c7}.brand p{margin:8px 0 0;font-weight:700}
+nav{max-width:1200px;margin:16px auto 0;display:flex;gap:9px;flex-wrap:wrap;position:relative;z-index:2}
+button,.navbtn{border:0;border-radius:16px;padding:11px 16px;font:700 15px inherit;cursor:pointer;color:var(--ink);background:white;box-shadow:0 4px 0 #d5d9ee;transition:.15s}
+button:hover,.navbtn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #d5d9ee}button:active{transform:translateY(2px);box-shadow:0 1px 0 #d5d9ee}
+main{max-width:1200px;margin:22px auto;padding:0 18px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch}
+.panel{background:#ffffffdf;border:3px solid white;border-radius:26px;padding:20px;box-shadow:0 8px 22px #7188b522}
+.welcome{background:linear-gradient(135deg,#fff,#fff5d8)}.welcome h2{font-size:clamp(24px,3vw,34px);margin:0 0 8px}.welcome p{line-height:1.6}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.stat{background:#e8f7ff;border-radius:16px;padding:9px 13px;font-weight:800}
+.mascotbox{display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#e5f8ff,#f5e9ff)}.bigmascot{font-size:100px;filter:drop-shadow(0 8px 2px #b5b4d8)}.mascotbox strong{font-size:20px}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 2px 14px}.sectionhead h2{margin:0;font-size:25px}.pill{background:#fff;border-radius:99px;padding:7px 12px;font-weight:800;color:#6872aa}
+.layout{display:grid;grid-template-columns:310px 1fr;gap:18px;align-items:start}.sidebar{position:sticky;top:12px;max-height:78vh;overflow:auto}.search{width:100%;padding:12px;border:2px solid #d9e8ff;border-radius:14px;font-size:15px;margin-bottom:12px}
+.topic{margin:9px 0;border-radius:17px;background:#f1f8ff;overflow:hidden;border:2px solid #e5efff}.topic summary{cursor:pointer;padding:12px;font-weight:900;list-style:none}.topic summary:after{content:"＋";float:right}.topic[open] summary:after{content:"－"}.lessonlist{padding:0 8px 8px}.lesson{display:block;width:100%;text-align:left;margin:5px 0;padding:9px 10px;border-radius:12px;background:white;box-shadow:none;border:1px solid #e5e9fa;font-weight:600;font-size:13px}.lesson.active{background:#fff0f5;border:2px solid var(--pink)}
+.content{min-width:0}.lessonhero{background:linear-gradient(120deg,#fff2c9,#ffeaf3);display:flex;gap:14px;align-items:center}.lessonemoji{font-size:62px}.lessonhero h2{margin:3px 0;font-size:clamp(20px,3vw,29px)}.small{font-size:13px;color:#69749a;font-weight:700}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tab{background:#edf4ff;box-shadow:none}.tab.active{background:#6fc8ef;color:#15375d}
+.cardgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mini{background:#fff;border-radius:20px;padding:16px;border:2px solid #eef1ff}.mini h3{margin:0 0 9px}.example{font-size:23px;font-weight:900;text-align:center;background:#f4f9ff;padding:15px;border-radius:15px;margin:10px 0}
+.vocab{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px dashed #e1e5f4;padding:8px 0}.vocab:last-child{border:0}.speak{background:#e6f7ff;box-shadow:none;padding:7px 10px}
+.question{font-size:19px;font-weight:900;line-height:1.5}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.answer{background:#f1f5ff;border:2px solid #e0e8ff;box-shadow:none;font-size:18px}.answer.correct{background:#dff9e9;border-color:#62c98e}.answer.wrong{background:#ffe6ed;border-color:#ff91aa}
+.feedback{padding:12px;border-radius:15px;background:#fff5d8;font-weight:800;min-height:48px}.progressbar{height:12px;background:#e9eafa;border-radius:99px;overflow:hidden}.progressbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#75d7a9,#73bff5);transition:.3s}
+.gamebox{background:linear-gradient(135deg,#e8faff,#f5eaff)}.gamebuttons{display:flex;gap:10px;flex-wrap:wrap}.primary{background:#ffdf79}.secondary{background:#dff5ff}.success{color:#168451}.muted{color:#7882a4}.hidden{display:none!important}
+footer{text-align:center;padding:30px 12px;color:#6b7394;font-weight:700}
+@media(max-width:800px){.hero,.layout{grid-template-columns:1fr}.sidebar{position:static;max-height:390px}.cardgrid{grid-template-columns:1fr}.mascotbox{min-height:180px}.lessonhero{align-items:flex-start}}
+
+/* ===== GIAO DIEN VUI NHON PHIEN BAN 2 ===== */
+body{background:
+ radial-gradient(circle at 8% 18%,#fff4a8 0 7px,transparent 8px),
+ radial-gradient(circle at 92% 26%,#ffc7df 0 9px,transparent 10px),
+ linear-gradient(180deg,#c9f2ff 0%,#f4eaff 45%,#fff5d5 100%)}
+header{background:linear-gradient(120deg,#28b8d8,#7775ed 52%,#f477b5);padding-bottom:34px}
+header:after{content:"☀️";font-size:54px;right:13%;top:12px;animation:floaty 3s ease-in-out infinite}
+header:before{content:"☁️";animation:floaty 4s ease-in-out infinite}
+.brandline .mascot{background:#fff;border:4px solid #ffe17a;box-shadow:0 7px 0 #665db5;animation:bob 2.5s ease-in-out infinite}
+.brand h1{text-shadow:0 3px 0 #5148a4,0 5px 12px #342a7755}
+.panel{border:3px solid #fff;box-shadow:0 9px 0 #8c9be52b,0 14px 28px #6478ad24}
+.welcome{background:linear-gradient(135deg,#fff 0%,#fff5c9 100%);position:relative;overflow:hidden}
+.welcome:after{content:"⭐ 🌈 ✨";position:absolute;right:15px;top:12px;font-size:24px;opacity:.8;animation:twinkle 2s infinite}
+.mascotbox{background:linear-gradient(145deg,#baf0ff,#f4dfff 60%,#fff0c2);border:3px solid white}
+.bigmascot{animation:bob 2.4s ease-in-out infinite}
+button,.navbtn{border-radius:18px;box-shadow:0 5px 0 #c8cdec;font-size:15px}
+button:hover{filter:saturate(1.12)}
+.primary{background:linear-gradient(135deg,#ffe77c,#ffbd58);box-shadow:0 5px 0 #e7a13e}
+.secondary{background:linear-gradient(135deg,#c9f4ff,#d9dcff)}
+.topic{background:linear-gradient(120deg,#eefaff,#fff1f8);border-color:#d9e9ff}
+.lessonhero{background:linear-gradient(120deg,#fff0a9,#ffd9eb,#d8f5ff);border:3px solid white}
+.mini{box-shadow:0 5px 0 #dce4f7;border:2px solid #fff;background:linear-gradient(145deg,#fff,#f5f8ff)}
+.mini:hover{transform:translateY(-3px);transition:.2s}
+.answer{border-radius:18px;background:linear-gradient(145deg,#fff,#edf5ff);border:3px solid #dbe7ff;box-shadow:0 4px 0 #cbd8f0;min-height:58px;font-size:20px}
+.answer.correct{background:#d8ffe8;border-color:#52ca88;box-shadow:0 4px 0 #8bd8ad}
+.answer.wrong{background:#ffe1e8;border-color:#ff91aa;box-shadow:0 4px 0 #eeb0c0}
+.feedback{border:2px dashed #ffd36b;background:#fff8d9;font-size:16px}
+.sectionhead h2{color:#5149a0}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+@keyframes twinkle{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.14);opacity:1}}
+@keyframes pop{0%{transform:scale(.7);opacity:.3}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+.game-hub{background:linear-gradient(135deg,#d9f8ff,#f4e4ff 55%,#fff0bd);border:4px solid white}
+.game-choice{min-height:190px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px solid white;border-radius:24px;padding:16px;box-shadow:0 7px 0 #9ba8d855;cursor:pointer}
+.game-choice .game-icon{font-size:55px;filter:drop-shadow(0 5px 2px #7775)}
+.game-choice strong{font-size:19px}
+.game-choice small{font-size:13px;line-height:1.4}
+.game-choice.balloon{background:linear-gradient(145deg,#ffd6e8,#fff0f5)}
+.game-choice.treasure{background:linear-gradient(145deg,#fff0ad,#ffe0a4)}
+.game-choice.train{background:linear-gradient(145deg,#c9f4ff,#d9e2ff)}
+.game-choice:hover{transform:translateY(-5px) rotate(-1deg)}
+.game-stage{background:#fff;border:4px solid #fff;border-radius:26px;padding:20px;box-shadow:0 8px 0 #8e9bd544;animation:pop .35s ease-out}
+.game-stage h3{text-align:center;font-size:24px;color:#5149a0}
+.game-stage .game-prompt{font-size:30px;font-weight:1000;text-align:center;background:#f1f5ff;border-radius:20px;padding:22px;margin:15px 0}
+.game-decor{text-align:center;font-size:42px;letter-spacing:8px;animation:wiggle 2s infinite}
+.game-message{text-align:center;font-size:19px;font-weight:900;min-height:38px;margin:12px}
+.game-score{text-align:center;background:#fff4c5;border-radius:99px;padding:9px;font-weight:900}
+.game-option{min-height:65px;font-size:22px}
+.bubble{display:inline-grid;place-items:center;width:92px;height:112px;border-radius:50% 50% 48% 48%;margin:8px;background:linear-gradient(145deg,#ff9fca,#f15e9c);color:white;font-size:23px;font-weight:1000;box-shadow:inset -8px -8px 0 #d9478755,0 7px 0 #d6b5d0;cursor:pointer;position:relative}
+.bubble:after{content:"";position:absolute;width:2px;height:24px;background:#8c7ca8;bottom:-24px}
+.bubble:nth-child(2n){background:linear-gradient(145deg,#9be5ff,#4ba9e5);box-shadow:inset -8px -8px 0 #3189c455,0 7px 0 #b2c9df}
+.bubble:nth-child(3n){background:linear-gradient(145deg,#ffe78c,#ffb84c);box-shadow:inset -8px -8px 0 #e69b3455,0 7px 0 #e6cfaa}
+.bubble:hover{transform:translateY(-8px) scale(1.05)}
+.treasure-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:420px;margin:18px auto}
+.treasure-tile{font-size:42px;min-height:90px;background:linear-gradient(145deg,#fff4c5,#ffe4a5);border:3px solid #f4cb68;box-shadow:0 5px 0 #dfb44e}
+.train-track{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:20px 0}
+.train-car{background:linear-gradient(145deg,#c8f5ff,#a9d7ff);border:3px solid #fff;border-radius:18px;padding:14px 18px;font-size:25px;font-weight:1000;box-shadow:0 5px 0 #8db4d8}
+.train-car.blank{background:#fff1b8;border-color:#f3c75c}
+@media(max-width:650px){.game-choice{min-height:155px}.game-choice .game-icon{font-size:43px}.game-stage .game-prompt{font-size:24px}.bubble{width:72px;height:90px}}
+
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <div class="brandline"><div class="mascot">🦉</div><div><h1>Học Toán lớp 2 cùng cô Nhung</h1><p>Trường TH&THCS Phước An · Vừa học Toán, vừa khám phá tiếng Anh!</p></div></div>
+  <nav>
+   <button onclick="showHome()">🏡 Trang chủ</button><button onclick="showCourse(1)">📘 Tập 1</button><button onclick="showCourse(2)">📗 Tập 2</button><button onclick="showGame()">🎮 Sân chơi</button><button onclick="showVocab()">🔤 Góc tiếng Anh</button>
+  </nav>
+ </div>
+</header>
+<main>
+ <section id="home">
+  <div class="hero">
+   <div class="panel welcome"><h2>🌈 Chào mừng các nhà Toán học nhí!</h2><p>Cùng cô Nhung bước vào hành trình khám phá những con số, hình học và phép tính. Mỗi bài học là một nhiệm vụ vui; làm đúng để nhận sao và huy hiệu nhé!</p><div class="gamebuttons"><button class="primary" onclick="selectLesson(1)">🚀 Bắt đầu học</button><button class="secondary" onclick="showGame()">🎯 Chơi tính nhanh</button></div><div class="stats"><div class="stat">📚 75 bài học</div><div class="stat">⭐ <span id="starCount">0</span> ngôi sao</div><div class="stat">🏅 <span id="doneCount">0</span> bài đã học</div></div></div>
+   <div class="panel mascotbox"><div class="bigmascot">🦉</div><strong>Cú Mèo Toán học</strong><span>“Mỗi ngày một chút, chúng mình sẽ giỏi hơn!”</span></div>
+  </div>
+  <div class="sectionhead"><h2>🗺️ Bản đồ hành trình</h2><span class="pill">Chọn chủ đề để khám phá</span></div>
+  <div id="homeTopics" class="cardgrid"></div>
+ </section>
+ <section id="study" class="hidden">
+  <div class="sectionhead"><h2>📚 Góc học tập</h2><span class="pill" id="courseLabel">Tập 1 và Tập 2</span></div>
+  <div class="layout"><aside class="panel sidebar"><input id="search" class="search" placeholder="🔎 Tìm bài học..." oninput="filterLessons()"><div id="topicList"></div></aside>
+   <div class="content">
+    <div class="panel lessonhero"><div class="lessonemoji" id="lessonEmoji">🌟</div><div><div class="small" id="lessonMeta">BÀI 1 · TẬP 1</div><h2 id="lessonTitle">Ôn tập các số đến 100</h2><div class="small" id="lessonTopic">Chủ đề 1</div></div></div>
+    <div class="tabs"><button class="tab active" onclick="tab('learn',this)">💡 Khám phá</button><button class="tab" onclick="tab('practice',this)">✏️ Luyện tập</button><button class="tab" onclick="tab('vocab',this)">🔤 English</button><button class="tab" onclick="tab('play',this)">🎮 Trò chơi</button></div>
+    <div id="learn" class="panel tabpanel"><h3>🌟 Hôm nay chúng mình học gì?</h3><p id="objective"></p><div class="example" id="example"></div><p id="explain"></p><div class="feedback">💬 Mẹo nhỏ: Đọc đề thật kỹ, suy nghĩ rồi mới chọn đáp án nhé!</div></div>
+    <div id="practice" class="panel tabpanel hidden"><h3>✏️ Thử tài Toán học</h3><div class="progressbar"><span id="qProgress"></span></div><p class="small" id="qCount"></p><div class="question" id="questionText"></div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite">Chọn một đáp án để nhận phản hồi nhé!</div><button class="primary" id="nextBtn" onclick="nextQuestion()" disabled>Câu tiếp theo ➜</button></div>
+    <div id="vocab" class="panel tabpanel hidden"><h3>🔤 English corner – Góc tiếng Anh</h3><p>Nhấn nút loa để nghe phát âm. Nghĩa tiếng Việt được ghi ngay bên cạnh.</p><div id="vocabList"></div><p class="small">Âm thanh sử dụng giọng đọc tiếng Anh có sẵn trên thiết bị/trình duyệt; giọng nữ phụ thuộc giọng đọc đã cài đặt.</p></div>
+    <div id="play" class="panel tabpanel hidden gamebox"><h3>🎈 Trò chơi: Thu thập sao</h3><p>Trả lời đúng 3 câu hỏi để giúp Cú Mèo nhận quà nhé!</p><div class="bigmascot" style="font-size:54px">🦉 ⭐ 🎁</div><button class="primary" onclick="startMiniGame()">Bắt đầu trò chơi</button><div id="miniGame" class="hidden"></div></div>
+   </div>
+  </div>
+ </section>
+ <section id="games" class="hidden">
+  <div class="sectionhead"><h2>🎡 VƯƠNG QUỐC TRÒ CHƠI</h2><span class="pill">Chơi vui – học giỏi – nhận sao!</span></div>
+  <div class="panel game-hub">
+   <div class="game-decor">🌈 🦉 ⭐ 🎈 🏰</div>
+   <h2 style="text-align:center;color:#5149a0;margin:5px 0">Chọn trò chơi em yêu thích!</h2>
+   <p style="text-align:center;font-weight:700">Mỗi câu trả lời đúng sẽ giúp em thu thập sao và mở khóa kho báu toán học.</p>
+   <div class="cardgrid">
+    <button class="game-choice balloon" onclick="launchGame('balloon')"><span class="game-icon">🎈</span><strong>Bong bóng đáp án</strong><small>Chọn bong bóng mang kết quả đúng. Nhanh mắt, nhanh tay!</small></button>
+    <button class="game-choice treasure" onclick="launchGame('treasure')"><span class="game-icon">🗝️</span><strong>Săn tìm kho báu</strong><small>Mở rương bí mật bằng cách giải câu đố Toán.</small></button>
+    <button class="game-choice train" onclick="launchGame('train')"><span class="game-icon">🚂</span><strong>Đoàn tàu số học</strong><small>Tìm số còn thiếu để đoàn tàu chạy tiếp.</small></button>
+   </div>
+  </div>
+  <div id="gameStage" class="game-stage hidden" style="margin-top:18px">
+   <div class="game-score" id="gameScore">⭐ 0 sao trong lượt chơi</div>
+   <div id="gameContent"></div>
+   <div class="game-message" id="gameMessage" aria-live="polite">Cùng chơi nào!</div>
+   <div style="text-align:center"><button class="secondary" onclick="showGame()">🎡 Chọn trò khác</button> <button class="primary" onclick="restartCurrentGame()">🔄 Chơi lại</button></div>
+  </div>
+ </section>
+ <section id="english" class="hidden">
+  <div class="sectionhead"><h2>🔤 Góc tiếng Anh Toán học</h2><span class="pill">Listen · Say · Learn</span></div>
+  <div class="panel"><p>Học những từ tiếng Anh ngắn gọn thường gặp trong giờ Toán. Nhấn loa để nghe phát âm, sau đó đọc lại nhé!</p><div id="allVocab" class="cardgrid"></div></div>
+ </section>
+</main>
+<footer>💖 Học Toán lớp 2 cùng cô Nhung – Trường TH&THCS Phước An<br><span class="small">Tài liệu học tập và câu hỏi luyện tập do website biên soạn; sử dụng để hỗ trợ học tập theo chương trình.</span></footer>
+<script>
+const topics=[
+{n:1,name:"Ôn tập và bổ sung",emoji:"🔢",range:[1,6],desc:"Ôn các số đến 100, tia số, thành phần phép tính và so sánh hơn – kém."},
+{n:2,name:"Phép cộng, phép trừ trong phạm vi 20",emoji:"➕",range:[7,14],desc:"Cộng, trừ qua 10; bảng cộng, bảng trừ và bài toán thêm – bớt."},
+{n:3,name:"Làm quen với khối lượng, dung tích",emoji:"⚖️",range:[15,18],desc:"Làm quen ki-lô-gam, lít và thực hành đo lường."},
+{n:4,name:"Phép cộng, phép trừ có nhớ trong phạm vi 100",emoji:"🧮",range:[19,24],desc:"Thực hiện phép cộng, phép trừ có nhớ trong phạm vi 100."},
+{n:5,name:"Làm quen với hình phẳng",emoji:"📐",range:[25,28],desc:"Nhận biết điểm, đoạn thẳng, đường thẳng, đường cong, đường gấp khúc và hình tứ giác."},
+{n:6,name:"Ngày – giờ, giờ – phút, ngày – tháng",emoji:"🕒",range:[29,32],desc:"Đọc giờ, phút, xem lịch và vận dụng trong sinh hoạt."},
+{n:7,name:"Ôn tập học kì 1",emoji:"🎓",range:[33,36],desc:"Ôn phép tính, hình phẳng và đo lường."},
+{n:8,name:"Phép nhân, phép chia",emoji:"✖️",range:[37,45],desc:"Hiểu nhân là cộng các nhóm bằng nhau; làm quen chia và bảng nhân, chia 2 và 5."},
+{n:9,name:"Làm quen với hình khối",emoji:"🧊",range:[46,47],desc:"Nhận biết khối trụ và khối cầu trong đồ vật quanh em."},
+{n:10,name:"Các số trong phạm vi 1000",emoji:"💯",range:[48,54],desc:"Đọc, viết, phân tích và so sánh số có ba chữ số."},
+{n:11,name:"Độ dài, đơn vị đo và tiền Việt Nam",emoji:"📏",range:[55,58],desc:"Làm quen dm, m, km; nhận biết tiền Việt Nam và đo độ dài."},
+{n:12,name:"Phép cộng, phép trừ trong phạm vi 1000",emoji:"🧠",range:[59,63],desc:"Cộng, trừ không nhớ và có nhớ trong phạm vi 1000."},
+{n:13,name:"Làm quen với thống kê, xác suất",emoji:"📊",range:[64,67],desc:"Thu thập, phân loại, kiểm đếm, đọc biểu đồ tranh; chắc chắn, có thể, không thể."},
+{n:14,name:"Ôn tập cuối năm",emoji:"🏆",range:[68,75],desc:"Ôn số, phép tính, nhân chia, hình học, đo lường và dữ liệu."}
+];
+const lessons=[
+"Ôn tập các số đến 100","Tia số. Số liền trước, số liền sau","Các thành phần của phép cộng, phép trừ","Hơn, kém nhau bao nhiêu","Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100","Luyện tập chung",
+"Phép cộng (qua 10) trong phạm vi 20","Bảng cộng (qua 10)","Bài toán về thêm, bớt một số đơn vị","Luyện tập chung","Phép trừ (qua 10) trong phạm vi 20","Bảng trừ (qua 10)","Bài toán về nhiều hơn, ít hơn một số đơn vị","Luyện tập chung",
+"Ki-lô-gam","Lít","Thực hành và trải nghiệm với các đơn vị ki-lô-gam, lít","Luyện tập chung",
+"Phép cộng (có nhớ) số có hai chữ số với số có một chữ số","Phép cộng (có nhớ) số có hai chữ số với số có hai chữ số","Luyện tập chung","Phép trừ (có nhớ) số có hai chữ số cho số có một chữ số","Phép trừ (có nhớ) số có hai chữ số cho số có hai chữ số","Luyện tập chung",
+"Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng","Đường gấp khúc. Hình tứ giác","Thực hành gấp, cắt, ghép, xếp hình, vẽ đoạn thẳng","Luyện tập chung",
+"Ngày – giờ, giờ – phút","Ngày – tháng","Thực hành và trải nghiệm xem đồng hồ, xem lịch","Luyện tập chung",
+"Ôn tập phép cộng, phép trừ trong phạm vi 20, 100","Ôn tập hình phẳng","Ôn tập đo lường","Ôn tập chung",
+"Phép nhân","Thừa số, tích","Bảng nhân 2","Bảng nhân 5","Phép chia","Số bị chia, số chia, thương","Bảng chia 2","Bảng chia 5","Luyện tập chung",
+"Khối trụ, khối cầu","Luyện tập chung",
+"Đơn vị, chục, trăm, nghìn","Các số tròn trăm, tròn chục","So sánh các số tròn trăm, tròn chục","Số có ba chữ số","Viết số thành tổng các trăm, chục, đơn vị","So sánh các số có ba chữ số","Luyện tập chung",
+"Đề-xi-mét. Mét. Ki-lô-mét","Giới thiệu tiền Việt Nam","Thực hành và trải nghiệm đo độ dài","Luyện tập chung",
+"Phép cộng trong phạm vi 1000","Phép cộng (có nhớ) trong phạm vi 1000","Phép trừ (không nhớ) trong phạm vi 1000","Phép trừ (có nhớ) trong phạm vi 1000","Luyện tập chung",
+"Thu thập, phân loại, kiểm đếm số liệu","Biểu đồ tranh","Chắc chắn, có thể, không thể","Thực hành và trải nghiệm thu thập, phân loại, kiểm đếm số liệu",
+"Ôn tập các số trong phạm vi 1000","Ôn tập phép cộng, phép trừ trong phạm vi 100","Ôn tập phép cộng, phép trừ trong phạm vi 1000","Ôn tập phép nhân, phép chia","Ôn tập hình học","Ôn tập đo lường","Ôn tập kiểm đếm số liệu và lựa chọn khả năng","Ôn tập chung"
+];
+const vocabByTopic=[
+[["number","số"],["before","trước"],["after","sau"],["add","cộng"],["subtract","trừ"]],
+[["plus","cộng"],["minus","trừ"],["equal","bằng"],["more","nhiều hơn"],["less","ít hơn"]],
+[["kilogram","ki-lô-gam"],["litre","lít"],["heavy","nặng"],["light","nhẹ"],["full","đầy"]],
+[["add","cộng"],["carry","nhớ"],["sum","tổng"],["take away","lấy đi"],["answer","đáp án"]],
+[["point","điểm"],["line","đường thẳng"],["curve","đường cong"],["triangle","hình tam giác"],["square","hình vuông"]],
+[["clock","đồng hồ"],["hour","giờ"],["minute","phút"],["day","ngày"],["month","tháng"]],
+[["review","ôn tập"],["shape","hình"],["measure","đo"],["practice","luyện tập"]],
+[["multiply","nhân"],["divide","chia"],["times","lần"],["group","nhóm"],["equal groups","nhóm bằng nhau"]],
+[["cube","khối lập phương"],["cylinder","khối trụ"],["sphere","khối cầu"],["shape","hình"]],
+[["hundred","trăm"],["thousand","nghìn"],["digit","chữ số"],["compare","so sánh"],["greater","lớn hơn"]],
+[["length","độ dài"],["metre","mét"],["kilometre","ki-lô-mét"],["money","tiền"],["ruler","thước"]],
+[["addition","phép cộng"],["subtraction","phép trừ"],["carry","nhớ"],["borrow","mượn"],["total","tổng"]],
+[["data","dữ liệu"],["chart","biểu đồ"],["count","đếm"],["certain","chắc chắn"],["possible","có thể"]],
+[["review","ôn tập"],["math","toán"],["problem","bài toán"],["answer","đáp án"],["well done","làm tốt"]]
+];
+const objectives=[
+"Đọc, viết, phân tích và sắp xếp các số trong phạm vi 100; xác định vị trí trên tia số.",
+"Thực hiện phép cộng, phép trừ; nhận biết cách tính qua 10 và vận dụng vào tình huống gần gũi.",
+"Nhận biết đơn vị ki-lô-gam và lít; so sánh, ước lượng khối lượng và dung tích.",
+"Đặt tính và tính cộng, trừ có nhớ; kiểm tra kết quả bằng cách tính phù hợp.",
+"Nhận dạng các hình, đường và đoạn thẳng; mô tả đặc điểm bằng lời của mình.",
+"Đọc giờ, phút và thông tin trên tờ lịch; liên hệ thời gian trong ngày.",
+"Ôn lại kiến thức đã học và lựa chọn phép tính phù hợp để giải bài toán.",
+"Nhận biết phép nhân, phép chia qua các nhóm đồ vật bằng nhau; ghi nhớ bảng nhân, chia 2 và 5.",
+"Quan sát đồ vật thật để nhận ra khối trụ và khối cầu.",
+"Đọc, viết, phân tích cấu tạo và so sánh các số có ba chữ số.",
+"Chọn đơn vị đo độ dài phù hợp, nhận biết một số mệnh giá tiền Việt Nam.",
+"Thực hiện cộng, trừ các số trong phạm vi 1000 và trình bày cách tính.",
+"Thu thập, phân loại, kiểm đếm dữ liệu; đọc biểu đồ tranh và dự đoán khả năng.",
+"Ôn tập và kết nối các kiến thức Toán lớp 2 trong tình huống thực tế."
+];
+let current=1,qIndex=0,score=0,stars=Number(localStorage.mathStars||0),done=JSON.parse(localStorage.mathDone||"[]"),activeQuestions=[];
+const $=id=>document.getElementById(id);
+function topicFor(n){return topics.find(t=>n>=t.range[0]&&n<=t.range[1])}
+function showSection(id){["home","study","games","english"].forEach(s=>$(s).classList.toggle("hidden",s!==id))}
+function showHome(){showSection("home");renderHomeTopics()}
+function showCourse(book){showSection("study");$("courseLabel").textContent=book===1?"📘 Toán 2 – Tập 1":"📗 Toán 2 – Tập 2";renderTopics(book);selectLesson(book===1?1:37)}
+function renderHomeTopics(){$("homeTopics").innerHTML=topics.map(t=>`<div class="mini"><div style="font-size:35px">${t.emoji}</div><h3>Chủ đề ${t.n}. ${t.name}</h3><p>${t.desc}</p><button class="secondary" onclick="selectLesson(${t.range[0]})">Khám phá chủ đề ➜</button></div>`).join("")}
+function renderTopics(book=0){$("topicList").innerHTML=topics.filter(t=>book===0||(book===1?t.range[0]<=36:t.range[0]>=37)).map(t=>`<details class="topic" open><summary>${t.emoji} Chủ đề ${t.n}. ${t.name}</summary><div class="lessonlist">${Array.from({length:t.range[1]-t.range[0]+1},(_,i)=>t.range[0]+i).map(n=>`<button class="lesson ${n===current?"active":""}" data-title="Bài ${n} ${lessons[n-1]}" onclick="selectLesson(${n})">Bài ${n}. ${lessons[n-1]} ${done.includes(n)?"⭐":""}</button>`).join("")}</div></details>`).join("")}
+function filterLessons(){let v=$("search").value.toLowerCase();document.querySelectorAll(".lesson").forEach(b=>b.style.display=b.textContent.toLowerCase().includes(v)?"block":"none")}
+function selectLesson(n){current=n;showSection("study");let t=topicFor(n);$("lessonEmoji").textContent=t.emoji;$("lessonMeta").textContent=`BÀI ${n} · TẬP ${n<=36?1:2}`;$("lessonTitle").textContent=lessons[n-1];$("lessonTopic").textContent=`Chủ đề ${t.n}: ${t.name}`;$("objective").textContent=objectives[t.n-1];$("example").textContent=exampleFor(t.n);$("explain").textContent=t.desc+" Hãy quan sát ví dụ, nói cách làm thành lời rồi thử sức ở phần luyện tập.";renderVocab(t.n);renderTopics(n<=36?1:2);buildQuestions(t.n);tab("learn",document.querySelector(".tab"))}
+function exampleFor(t){return ["42 = 4 chục và 2 đơn vị · 36 đứng trước 37 trên tia số","8 + 5 = 8 + 2 + 3 = 13 · 14 − 6 = 8","Quả bí nặng 2 kg · Bình nước có 1 lít","27 + 5 = 32 · 42 + 19 = 61","Đoạn thẳng có hai đầu mút · Hình tứ giác có 4 cạnh","1 giờ = 60 phút · Một tuần có 7 ngày","Ôn tập: 16 − 7 = 9 · Hình tam giác có 3 cạnh","2 + 2 + 2 = 3 × 2 = 6 · 10 : 2 = 5","Quả bóng có dạng khối cầu · Lon sữa có dạng khối trụ","325 = 300 + 20 + 5 · 425 > 245","1 m = 10 dm · Dùng thước để đo độ dài","235 + 124 = 359 · 468 − 125 = 343","Biểu đồ tranh giúp chúng ta đọc và so sánh số lượng","Cùng ôn: 5 × 2 = 10 · 300 + 40 + 6 = 346"][t-1]}
+function renderVocab(t){$("vocabList").innerHTML=vocabByTopic[t-1].map(([en,vi])=>`<div class="vocab"><div><strong>${en}</strong><div class="small">${vi}</div></div><button class="speak" onclick="speak('${en.replace(/'/g,"")}')">🔊 Nghe</button></div>`).join("")}
+function speak(word){if(!("speechSynthesis"in window)){alert("Trình duyệt này chưa hỗ trợ đọc văn bản.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(word);u.lang="en-US";let voices=speechSynthesis.getVoices();let female=voices.find(v=>/female|zira|samantha|aria|jenny|susan|karen|victoria|google us english/i.test(v.name));if(female)u.voice=female;speechSynthesis.speak(u)}
+function tab(id,btn){document.querySelectorAll(".tabpanel").forEach(p=>p.classList.toggle("hidden",p.id!==id));document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active")}
+function makeQuestion(topic){let a,b,ans,q,ex;
+const rand=(min,max)=>Math.floor(Math.random()*(max-min+1))+min;
+if(topic===1||topic===2||topic===4||topic===7||topic===12||topic===14){a=rand(topic===12?100:2,topic===12?650:49);b=rand(1,topic===12?200:19);let sub=Math.random()>.5;if(sub&&a>=b){ans=a-b;q=`${a} − ${b} = ?`;ex=`Lấy ${b} ra khỏi ${a}, còn ${ans}.`}else{ans=a+b;q=`${a} + ${b} = ?`;ex=`Gộp ${a} và ${b}, ta được ${ans}.`}}
+else if(topic===8){a=rand(1,5);b=[2,5][rand(0,1)];let mul=Math.random()>.45;ans=mul?a*b:Math.max(a,b);q=mul?`${a} × ${b} = ?`:`${a*b} : ${b} = ?`;if(!mul)ans=a;ex=mul?`${b} nhóm, mỗi nhóm ${a} đồ vật: ${a} × ${b} = ${ans}.`:`Chia ${a*b} đồ vật thành ${b} nhóm bằng nhau, mỗi nhóm có ${ans}.`}
+else if(topic===3){a=rand(1,5);ans=a;q=`Một túi gạo nặng ${a} kg. Đơn vị nào dùng để đo khối lượng?`;return {q,opts:["kg","lít","mét","giờ"],ans:"kg",ex:"Ki-lô-gam (kg) dùng để đo khối lượng."}}
+else if(topic===5||topic===9){let shapes=topic===5?["hình tứ giác","hình tam giác","hình tròn","đoạn thẳng"]:["khối cầu","khối trụ","khối hộp chữ nhật","hình tam giác"];let correct=topic===5?"hình tứ giác":"khối cầu";q=topic===5?"Hình nào có 4 cạnh?":"Quả bóng thường có dạng khối gì?";return {q,opts:shapes,ans:correct,ex:topic===5?"Hình tứ giác có 4 cạnh.":"Quả bóng có dạng khối cầu."}}
+else if(topic===6){let h=rand(1,12);ans=h;q=`Kim ngắn chỉ số ${h}. Đồng hồ đang chỉ mấy giờ?`;return {q,opts:[`${h} giờ`,`${h+1} giờ`,`${h} phút`,`12 giờ`],ans:`${h} giờ`,ex:"Kim ngắn chỉ giờ trên mặt đồng hồ."}}
+else if(topic===10){a=rand(1,9);b=rand(0,9);let c=rand(0,9);ans=a*100+b*10+c;q=`Số gồm ${a} trăm, ${b} chục và ${c} đơn vị là số nào?`;ex=`${a} trăm + ${b} chục + ${c} đơn vị = ${ans}.`}
+else if(topic===11){return {q:"Đơn vị nào phù hợp để đo chiều dài lớp học?",opts:["mét","lít","ki-lô-gam","giờ"],ans:"mét",ex:"Ta thường dùng mét (m) để đo chiều dài lớp học."}}
+else if(topic===13){return {q:"Trong hộp chỉ có bút màu đỏ. Lấy ngẫu nhiên một chiếc bút, chắc chắn lấy được bút màu gì?",opts:["Đỏ","Xanh","Vàng","Tím"],ans:"Đỏ",ex:"Vì trong hộp chỉ có bút đỏ nên chắc chắn lấy được bút đỏ."}}
+else{a=rand(2,9);b=rand(2,9);ans=a+b;q=`${a} + ${b} = ?`;ex=`${a} cộng ${b} bằng ${ans}.`}
+if(!q){q=`${a} + ${b} = ?`;ans=a+b;ex=`${a} cộng ${b} bằng ${ans}.`}
+let opts=[ans,ans+1,Math.max(0,ans-2),ans+3].sort(()=>Math.random()-.5);return {q,opts,ans,ex}}
+function buildQuestions(topic){activeQuestions=Array.from({length:5},()=>makeQuestion(topic));qIndex=0;score=0;renderQuestion()}
+function renderQuestion(){let q=activeQuestions[qIndex];$("qCount").textContent=`Câu ${qIndex+1}/5 · Đúng ${score} câu`; $("qProgress").style.width=`${qIndex/5*100}%`;$("questionText").textContent=q.q;$("answers").innerHTML=q.opts.map(o=>`<button class="answer" onclick="answerQuestion(this,${JSON.stringify(String(o)).replace(/"/g,'&quot;')})">${o}</button>`).join("");$("feedback").textContent="Chọn đáp án đúng nhé!";$("nextBtn").disabled=true}
+function answerQuestion(btn,val){let q=activeQuestions[qIndex];document.querySelectorAll("#answers button").forEach(b=>b.disabled=true);if(String(val)===String(q.ans)){btn.classList.add("correct");$("feedback").innerHTML="🎉 Chính xác! "+q.ex;score++;stars++;localStorage.mathStars=stars;updateStats()}else{btn.classList.add("wrong");$("feedback").innerHTML="💪 Gần đúng rồi! Đáp án đúng là "+q.ans+". "+q.ex;document.querySelectorAll("#answers button").forEach(b=>{if(b.textContent===String(q.ans))b.classList.add("correct")})}$("nextBtn").disabled=false}
+function nextQuestion(){if(qIndex<4){qIndex++;renderQuestion()}else{$("questionText").textContent=`Hoàn thành! Em đúng ${score}/5 câu.`;$("answers").innerHTML="";$("feedback").textContent=score>=4?"🏆 Tuyệt vời! Em nhận được huy hiệu chăm học!":"🌟 Cố gắng thêm nhé! Em có thể học lại để tiến bộ hơn.";if(!done.includes(current)){done.push(current);localStorage.mathDone=JSON.stringify(done)}$("qProgress").style.width="100%";$("nextBtn").textContent="Làm lại bài này";$("nextBtn").onclick=()=>{ $("nextBtn").textContent="Câu tiếp theo ➜";$("nextBtn").onclick=nextQuestion;buildQuestions(topicFor(current).n)};updateStats();renderTopics(current<=36?1:2)}}
+function updateStats(){$("starCount").textContent=stars;$("doneCount").textContent=done.length}
+function showGame(){showSection("games");newRace()}
+function newRace(){let a=Math.floor(Math.random()*20)+1,b=Math.floor(Math.random()*10)+1,ans=a+b;let opts=[ans,ans+1,Math.max(0,ans-2),ans+3].sort(()=>Math.random()-.5);$("raceQuestion").textContent=`${a} + ${b} = ?`;$("raceAnswers").innerHTML=opts.map(x=>`<button class="answer" onclick="raceAnswer(this,${x},${ans})">${x}</button>`).join("");$("raceFeedback").textContent="Chọn kết quả đúng nào!"}
+function raceAnswer(btn,x,ans){document.querySelectorAll("#raceAnswers button").forEach(b=>b.disabled=true);if(x===ans){btn.classList.add("correct");$("raceFeedback").textContent="🌟 Tuyệt vời! Em nhận 1 ngôi sao!";stars++;localStorage.mathStars=stars;updateStats()}else{btn.classList.add("wrong");$("raceFeedback").textContent=`Cố lên! Kết quả đúng là ${ans}. Em thử câu mới nhé.`}}
+function startMiniGame(){let box=$("miniGame");box.classList.remove("hidden");let count=0;function next(){if(count===3){box.innerHTML="<h3>🎉 Em đã giúp Cú Mèo thu thập đủ 3 ngôi sao! Giỏi lắm!</h3>";return}let q=makeQuestion(topicFor(current).n);box.innerHTML=`<p class="question">${q.q}</p><div class="answers">${q.opts.map(o=>`<button class="answer" onclick="miniAnswer(this,${JSON.stringify(String(o)).replace(/"/g,'&quot;')},${JSON.stringify(String(q.ans).replace(/"/g,'&quot;'))},${JSON.stringify(q.ex)})">${o}</button>`).join("")}</div><div class="feedback" id="miniFeedback">Chọn đáp án nhé!</div>`;window.miniNext=()=>{count++;next()}}next()}
+function miniAnswer(btn,val,ans,ex){document.querySelectorAll("#miniGame .answer").forEach(b=>b.disabled=true);let fb=$("miniFeedback");if(String(val)===String(ans)){btn.classList.add("correct");fb.textContent="⭐ Đúng rồi! "+ex;stars++;localStorage.mathStars=stars;updateStats()}else{btn.classList.add("wrong");fb.textContent="Thử lại ở lượt sau nhé! Đáp án: "+ans+". "+ex}let b=document.createElement("button");b.className="primary";b.textContent="Tiếp tục ➜";b.onclick=()=>window.miniNext();$("miniGame").appendChild(b)}
+function showVocab(){showSection("english");$("allVocab").innerHTML=vocabByTopic.flatMap((arr,i)=>arr.map(([en,vi])=>({en,vi,topic:i+1}))).map(v=>`<div class="mini"><div class="small">CHỦ ĐỀ ${v.topic}</div><h3>${v.en}</h3><p>Nghĩa: ${v.vi}</p><button class="speak" onclick="speak('${v.en.replace(/'/g,"")}')">🔊 Nghe phát âm</button></div>`).join("")}
+renderHomeTopics();updateStats();newRace();
+
+/* ===== CAC TRO CHOI TUONG TAC MOI ===== */
+let gameModeNow="balloon", gamePoints=0, gameRound=0, gameAnswerNow=0, gameQuestionNow="";
+function showGame(){showSection("games");$("gameStage").classList.add("hidden");}
+function launchGame(mode){gameModeNow=mode;gamePoints=0;gameRound=0;$("gameStage").classList.remove("hidden");nextFunRound();$("gameStage").scrollIntoView({behavior:"smooth",block:"start"});}
+function restartCurrentGame(){gamePoints=0;gameRound=0;nextFunRound();}
+function funMathQuestion(){let a,b,op,ans;let max=20;
+ if(current && current<=75){let t=topicFor(current).n;if(t===8){a=randGame(2,5);b=randGame(2,5);op="×";ans=a*b;}
+ else if(t===10){a=randGame(1,6);b=randGame(1,9);op="";ans=a*100+b*10+randGame(0,9);return {q:"Số gồm "+a+" trăm, "+b+" chục và "+(ans%10)+" đơn vị là?",ans};}
+ else if(t===3){a=randGame(1,9);b=randGame(1,9);op="+";ans=a+b;}
+ else {a=randGame(5,40);b=randGame(1,20);op=Math.random()>.5?"+":"−";if(op==="−"&&b>a){let z=a;a=b;b=z;}ans=op==="+"?a+b:a-b;}
+ }else{a=randGame(3,max);b=randGame(1,12);op=Math.random()>.5?"+":"−";if(op==="−"&&b>a){let z=a;a=b;b=z;}ans=op==="+"?a+b:a-b;}
+ return {q:a+" "+op+" "+b+" = ?",ans};}
+function randGame(a,b){return Math.floor(Math.random()*(b-a+1))+a;}
+function gameUpdateScore(){$("gameScore").textContent="⭐ "+gamePoints+" sao · Câu "+Math.min(gameRound+1,6)+"/6";}
+function nextFunRound(){
+ if(gameRound>=6){$("gameContent").innerHTML='<div class="game-decor">🏆 🎉 🌟</div><h3 style="text-align:center">Hoàn thành thử thách!</h3><p style="text-align:center;font-size:19px">Em đã thu thập được <b>'+gamePoints+'/6</b> ngôi sao. Cú Mèo tặng em một tràng pháo tay!</p>'; $("gameMessage").textContent=gamePoints>=4?"Tuyệt vời! Em là nhà Toán học nhí xuất sắc!":"Rất đáng khen! Chơi lại để thu thập thêm sao nhé!";return;}
+ let q=funMathQuestion();gameAnswerNow=q.ans;gameQuestionNow=q.q;gameUpdateScore();$("gameMessage").textContent="Hãy suy nghĩ thật kỹ rồi chọn đáp án!";
+ if(gameModeNow==="balloon")renderBalloon(q);
+ else if(gameModeNow==="treasure")renderTreasure(q);
+ else renderTrain(q);
+}
+function makeOptions(ans){let vals=new Set([ans]);while(vals.size<4){let d=randGame(1,8)*(Math.random()>.5?1:-1);if(ans+d>=0)vals.add(ans+d);}return [...vals].sort(()=>Math.random()-.5);}
+function renderBalloon(q){$("gameContent").innerHTML='<div class="game-decor">🎈 🎈 🎈</div><h3>Bong bóng nào mang đáp án đúng?</h3><div class="game-prompt">'+q.q+'</div><div style="text-align:center">'+makeOptions(q.ans).map(v=>'<button class="bubble" onclick="chooseFunAnswer(this,'+v+')">'+v+'</button>').join("")+'</div>';}
+function renderTreasure(q){$("gameContent").innerHTML='<div class="game-decor">🏴‍☠️ 🗺️ 💎</div><h3>Chọn chiếc rương có chìa khóa vàng!</h3><div class="game-prompt">'+q.q+'</div><div class="treasure-grid">'+makeOptions(q.ans).map((v,i)=>'<button class="treasure-tile" onclick="chooseFunAnswer(this,'+v+')">🎁<div style="font-size:18px;font-weight:900">'+(i+1)+'</div></button>').join("")+'</div>';}
+function renderTrain(q){let vals=makeOptions(q.ans);let first=randGame(2,12),second=first+randGame(1,5);$("gameContent").innerHTML='<div class="game-decor">🚂 🚃 🚃</div><h3>Giúp đoàn tàu tìm toa còn thiếu!</h3><div class="game-prompt">'+q.q+'</div><div class="train-track"><span class="train-car">🚂</span><span class="train-car">'+first+'</span><span class="train-car">'+second+'</span><span class="train-car blank">?</span></div><div class="answers">'+vals.map(v=>'<button class="answer game-option" onclick="chooseFunAnswer(this,'+v+')">'+v+'</button>').join("")+'</div>';}
+function chooseFunAnswer(btn,val){let all=$("gameContent").querySelectorAll("button");all.forEach(b=>b.disabled=true);if(Number(val)===Number(gameAnswerNow)){btn.classList.add("correct");gamePoints++;stars++;localStorage.mathStars=stars;updateStats();$("gameMessage").textContent=["🎉 Chính xác! Em giỏi quá!","⭐ Tuyệt vời! Thêm một ngôi sao!","🥳 Hoan hô! Cú Mèo rất tự hào!"][gameRound%3];}else{btn.classList.add("wrong");$("gameMessage").textContent="💪 Gần đúng rồi! Đáp án là "+gameAnswerNow+". Cố gắng ở câu tiếp theo nhé!";all.forEach(b=>{if(b.textContent.trim().startsWith(String(gameAnswerNow)))b.classList.add("correct")});}
+ gameRound++;gameUpdateScore();let next=document.createElement("button");next.className="primary";next.textContent=gameRound===6?"Xem kết quả 🏆":"Câu tiếp theo ➜";next.style.display="block";next.style.margin="15px auto";next.onclick=nextFunRound;$("gameContent").appendChild(next);}
+
+</script>
+</body></html>
