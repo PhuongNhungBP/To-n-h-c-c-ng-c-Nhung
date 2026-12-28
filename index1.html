@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Học Toán lớp 2 cùng cô Nhung – Trường TH&amp;THCS Phước An</title>
+<style>
+:root{--blue:#397fd2;--navy:#23406b;--sky:#eaf5ff;--ink:#24324a;--muted:#64748b}*{box-sizing:border-box}body{margin:0;background:#f5f8ff;color:var(--ink);font-family:system-ui,"Segoe UI",sans-serif}header{background:linear-gradient(120deg,#397fd2,#85c4f4);color:white;text-align:center;padding:28px 15px}header h1{margin:7px;font-size:clamp(1.5rem,4vw,2.4rem)}.wrap{max-width:1100px;margin:auto;padding:18px}nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:-18px auto 20px;position:relative}button,select,input{font:inherit}button{border:0;border-radius:14px;padding:11px 15px;background:white;color:var(--navy);font-weight:700;cursor:pointer;box-shadow:0 3px 12px #23406b18}nav button.active,.primary{background:var(--navy);color:white}.panel{display:none}.panel.active{display:block}.card,.hero,.topic{background:white;border-radius:20px;padding:19px;box-shadow:0 5px 20px #23406b0d;margin:12px 0}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:16px;align-items:center}.art{font-size:5rem;text-align:center;background:var(--sky);border-radius:18px;padding:20px}h2,h3{color:var(--navy)}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.topic{text-align:left;width:100%;min-height:125px}.topic strong{display:block;margin:6px 0}.words{display:flex;gap:8px;flex-wrap:wrap}.word{background:var(--sky);padding:10px 13px;border-radius:12px}.lesson{padding:9px 0;border-bottom:1px solid #e8eef8}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.answers button{background:#eff5ff}.feedback{padding:13px;border-radius:12px;margin-top:12px}.good{background:#e4f7ec}.bad{background:#ffe8ef}.big{font-size:3.5rem;font-weight:850;color:var(--navy);margin:10px}footer{text-align:center;color:var(--muted);padding:25px}@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}.art{font-size:3rem}}
+
+/* ===== GIAO DIỆN VƯƠNG QUỐC TOÁN HỌC ===== */
+:root{
+ --blue:#2689df;--navy:#31518b;--sky:#e8f7ff;--ink:#263653;--muted:#687b98;
+ --pink:#ffdfeb;--yellow:#fff2bd;--mint:#dff8ed;--lav:#eee7ff;--orange:#ffe4c9;
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(circle at 8% 12%,#fff4c9 0 5%,transparent 5.2%),
+  radial-gradient(circle at 92% 22%,#ffe5ef 0 6%,transparent 6.2%),
+  linear-gradient(180deg,#eaf8ff 0%,#f8f4ff 42%,#fff9ed 100%);
+ color:var(--ink);overflow-x:hidden
+}
+.sky-sparkles{position:absolute;inset:0 0 auto;height:220px;pointer-events:none;overflow:hidden;z-index:0}
+.sky-sparkles span{position:absolute;font-size:clamp(1.5rem,3vw,2.8rem);opacity:.75;animation:floaty 5s ease-in-out infinite}
+.sky-sparkles span:nth-child(1){left:5%;top:28px}.sky-sparkles span:nth-child(2){left:22%;top:95px}
+.sky-sparkles span:nth-child(3){right:8%;top:25px}.sky-sparkles span:nth-child(4){right:22%;top:105px}
+.sky-sparkles span:nth-child(5){left:42%;top:18px}.sky-sparkles span:nth-child(6){right:42%;top:92px}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(5deg)}}
+header{
+ position:relative;z-index:1;overflow:hidden;
+ background:linear-gradient(125deg,#5bb8f4 0%,#7c9df3 48%,#b58be9 100%);
+ padding:34px 18px 48px;border-radius:0 0 38px 38px;
+ box-shadow:0 9px 0 #ffffffa8,0 16px 35px #526bb51c
+}
+header:before,header:after{content:"";position:absolute;border-radius:50%;background:#ffffff26}
+header:before{width:210px;height:210px;left:-65px;top:-105px}
+header:after{width:260px;height:260px;right:-85px;bottom:-175px}
+header>div,header h1{position:relative;z-index:1}
+header>div:first-child{display:inline-block;background:#ffffff35;border:1px solid #ffffff65;padding:7px 16px;border-radius:999px;font-weight:800;letter-spacing:.04em}
+header h1{margin:15px 0 9px;text-shadow:0 3px 0 #31518b35;letter-spacing:.01em}
+header>div:last-child{font-weight:700;background:#ffffff2b;display:inline-block;padding:7px 15px;border-radius:999px}
+.wrap{position:relative;z-index:1;max-width:1160px;padding:24px 20px 30px}
+nav{margin:-42px auto 28px;gap:10px;z-index:4}
+button{
+ border:2px solid #ffffff;background:linear-gradient(180deg,#fff,#f7fbff);
+ color:#38568b;border-radius:17px;padding:11px 16px;font-weight:800;
+ box-shadow:0 5px 0 #d9e7fb,0 8px 16px #536c9b16;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease
+}
+button:hover{transform:translateY(-3px);box-shadow:0 7px 0 #d9e7fb,0 12px 20px #536c9b20;filter:saturate(1.08)}
+button:active{transform:translateY(1px);box-shadow:0 2px 0 #d9e7fb}
+nav button.active,.primary{background:linear-gradient(135deg,#ff9d65,#ffbf63);color:#633d31;border-color:#fff4df;box-shadow:0 5px 0 #eaa15f,0 8px 16px #db8c4a22}
+.card,.hero,.topic{
+ border:2px solid #fff;border-radius:25px;padding:20px;
+ box-shadow:0 7px 0 #dfeafa,0 12px 25px #566d9912;
+ margin:14px 0
+}
+.hero{
+ background:linear-gradient(125deg,#fff8d9,#ffeaf2 55%,#e9f4ff);
+ grid-template-columns:1.35fr .65fr;position:relative;overflow:hidden
+}
+.hero:after{content:"✦  ✧  ✦";position:absolute;right:22px;top:12px;color:#f2b85d;font-size:1.35rem;letter-spacing:9px}
+.hero h2{font-size:clamp(1.45rem,3vw,2rem);color:#7651a7}
+.hero p{font-size:1.06rem;line-height:1.75}
+.art{
+ background:linear-gradient(145deg,#dff6ff,#f2e7ff);
+ border:3px dashed #fff;border-radius:28px;
+ box-shadow:inset 0 0 0 2px #b9dfff;font-size:5rem
+}
+h2,h3{color:#405e9b}
+h2{font-size:clamp(1.35rem,2.5vw,1.8rem)}
+.grid{gap:15px}
+#home .grid .card:nth-child(1){background:linear-gradient(135deg,#fff3c9,#fff)}
+#home .grid .card:nth-child(2){background:linear-gradient(135deg,#e3f8ff,#fff)}
+#home .grid .card:nth-child(3){background:linear-gradient(135deg,#f2e8ff,#fff)}
+#home .grid .card{min-height:145px}
+#home .card:last-child{background:linear-gradient(120deg,#e2f8eb,#fff7e7);line-height:1.7}
+.topic{min-height:155px;background:linear-gradient(145deg,#fff,#f7fbff);border-radius:22px}
+.topic:nth-child(6n+1){background:linear-gradient(145deg,#fff2c9,#fff)}
+.topic:nth-child(6n+2){background:linear-gradient(145deg,#e2f7ff,#fff)}
+.topic:nth-child(6n+3){background:linear-gradient(145deg,#e5f8ec,#fff)}
+.topic:nth-child(6n+4){background:linear-gradient(145deg,#f2e9ff,#fff)}
+.topic:nth-child(6n+5){background:linear-gradient(145deg,#ffe8ef,#fff)}
+.topic:nth-child(6n){background:linear-gradient(145deg,#ffecd9,#fff)}
+.topic strong{color:#405e9b;line-height:1.45}
+.word{background:linear-gradient(135deg,#e7f6ff,#f1eaff);border:1px solid #dce9ff;border-radius:999px;font-weight:700;color:#49618e}
+.lesson{padding:12px 14px;border-bottom:1px dashed #d9e5f5;border-radius:10px}
+.lesson:nth-child(even){background:#f4f9ff}
+.answers button{background:linear-gradient(135deg,#eaf5ff,#f4edff);border-color:#fff;color:#38568b;min-height:52px}
+.feedback{border:2px solid #fff;font-weight:700;line-height:1.6}
+.good{background:#e4f8ec;color:#276b4a}.bad{background:#fff0d9;color:#80551c}
+#game .card{background:linear-gradient(145deg,#fff0c7,#ffe8f1)!important}
+#answer{background:#fff}
+.big{color:#4e63a5;text-shadow:2px 3px 0 #fff;font-size:clamp(2.7rem,7vw,4.2rem)}
+footer{position:relative;margin-top:15px;background:linear-gradient(90deg,#e5f6ff,#f2eaff,#fff1dc);border-radius:28px 28px 0 0;font-weight:700}
+select,input{border:2px solid #d8e7fb;border-radius:12px;padding:9px;background:#fff;color:#354c79}
+#detail{background:linear-gradient(145deg,#fff,#f4faff)}
+@media(max-width:700px){
+ .wrap{padding:20px 13px}
+ nav{margin-top:-35px}
+ nav button{flex:1 1 42%;font-size:.92rem}
+ .grid{grid-template-columns:1fr 1fr}
+ .hero{grid-template-columns:1fr}
+ .art{font-size:3.5rem}
+ .card,.hero,.topic{padding:16px}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+
+</style></head><body>
+<div class="sky-sparkles" aria-hidden="true"><span>⭐</span><span>☁️</span><span>🌈</span><span>✏️</span><span>🔢</span><span>✨</span></div>
+<header><div>TRƯỜNG TH&amp;THCS PHƯỚC AN</div><h1>🌟 Học Toán lớp 2 cùng cô Nhung 🌟</h1><div>Learn Math • Have Fun • Shine Every Day!</div></header>
+<div class="wrap"><nav><button class="active" data-tab="home">🏠 Trang chủ</button><button data-tab="curriculum">🗂️ Chương trình</button><button data-tab="lesson">📚 Bài học mẫu</button><button data-tab="words">🔤 Từ vựng</button><button data-tab="quiz">✏️ Luyện tập</button><button data-tab="game">🎮 Tính nhanh</button></nav>
+<section id="home" class="panel active"><div class="hero"><div><h2>Chào mừng các nhà Toán học nhí!</h2><p class="muted">Cùng cô Nhung học Toán bằng tiếng Việt và tiếng Anh, luyện tập mỗi ngày và khám phá thế giới những con số nhé!</p><button class="primary" onclick="tab('curriculum')">Khám phá chương trình →</button></div><div class="art">📐➕⭐</div></div><div class="grid"><div class="card">📚<h3>14 chủ đề</h3><p class="muted">Theo sách Toán 2 – Kết nối tri thức.</p></div><div class="card">🗣️<h3>Toán song ngữ</h3><p class="muted">Từ vựng tiếng Anh có phát âm.</p></div><div class="card">🏆<h3>Học mà chơi</h3><p class="muted">Bài tập tự chấm và trò chơi.</p></div></div><div class="card"><h3>💌 Lời nhắn của cô</h3>Mỗi ngày một chút cố gắng, các con sẽ tiến bộ thật nhiều. Hãy đọc kỹ đề, suy nghĩ và tự tin nhé!</div></section>
+<section id="curriculum" class="panel"><h2>🗂️ Chương trình Toán 2 – Kết nối tri thức với cuộc sống</h2><p class="muted">Chọn học kì và chủ đề để xem bài học, mục tiêu và từ vựng Việt – Anh.</p><div class="card"><label for="term"><b>Học kì:</b></label> <select id="term"><option value="1">Học kì I – Tập 1</option><option value="2">Học kì II – Tập 2</option></select><div id="topics" class="grid"></div></div><div class="card" id="detail"><h3>Chọn chủ đề để bắt đầu</h3></div></section>
+<section id="lesson" class="panel"><h2>📚 Bài học mẫu: Phép cộng trong phạm vi 20</h2><div class="card"><h3>Khám phá – Let's explore!</h3><p>8 + 5 = ? Ta tách 5 thành 2 và 3. Lấy 8 + 2 = 10, rồi 10 + 3 = 13.</p><p><b>Eight plus five equals thirteen.</b></p><div class="words"><span class="word">plus = cộng</span><span class="word">equals = bằng</span><span class="word">sum = tổng</span></div></div><div class="card"><h3>Ghi nhớ</h3><p>Khi cộng qua 10, con có thể tách một số để tạo thành 10 trước, sau đó cộng phần còn lại.</p><button onclick="say('Eight plus five equals thirteen')">🔊 Nghe tiếng Anh</button></div></section>
+<section id="words" class="panel"><h2>🔤 Từ vựng Toán học</h2><p class="muted">Nhấn loa để nghe cách phát âm tiếng Anh.</p><div id="wordbank" class="grid"></div></section>
+<section id="quiz" class="panel"><h2>✏️ Bài tập tự chấm điểm</h2><div class="card"><div id="qcount" class="muted"></div><h3 id="question"></h3><div class="answers" id="answers"></div><div id="feedback"></div><button class="primary" id="next" disabled onclick="nextQ()">Câu tiếp theo →</button> <button id="again" style="display:none" onclick="restart()">Làm lại</button></div></section>
+<section id="game" class="panel"><h2>🎮 Trò chơi tính nhanh</h2><div class="card" style="text-align:center;background:#fff8dc"><div class="muted" id="round">Lượt chơi: 1</div><div class="big" id="sum"></div><input id="answer" type="number" style="width:120px;padding:12px;border:2px solid #d5e3f7;border-radius:12px" aria-label="Kết quả"><button class="primary" onclick="checkGame()">Trả lời</button><p id="gameFeedback"></p><p id="gameScore">Số câu đúng: 0</p><button onclick="newGame()">Câu mới ↻</button></div></section>
+</div><footer>💙 Học Toán lớp 2 cùng cô Nhung – Trường TH&amp;THCS Phước An</footer>
+<script>
+const data=[
+['Ôn tập và bổ sung',['Ôn tập các số đến 100','Tia số. Số liền trước, số liền sau','Các thành phần của phép cộng, phép trừ','Hơn, kém nhau bao nhiêu?','Ôn tập phép cộng, phép trừ (không nhớ) trong phạm vi 100','Luyện tập chung'],'number = số; before = trước; after = sau; add = cộng; subtract = trừ','Ôn số đến 100, tia số, số liền trước – liền sau và các thành phần phép cộng, phép trừ.'],
+['Phép cộng, phép trừ trong phạm vi 20',['Phép cộng (qua 10) trong phạm vi 20','Bảng cộng (qua 10)','Bài toán về thêm, bớt một số đơn vị','Luyện tập chung','Phép trừ (qua 10) trong phạm vi 20','Bảng trừ (qua 10)','Bài toán về nhiều hơn, ít hơn một số đơn vị','Luyện tập chung'],'addition = phép cộng; subtraction = phép trừ; plus = cộng; minus = trừ; more = nhiều hơn; less = ít hơn','Thực hiện phép cộng, phép trừ qua 10 và giải bài toán thêm, bớt.'],
+['Làm quen với khối lượng, dung tích',['Khối lượng và đơn vị đo khối lượng','Dung tích và đơn vị đo dung tích','Thực hành đo khối lượng, dung tích','Luyện tập chung'],'weight = khối lượng; kilogram = ki-lô-gam; capacity = dung tích; litre = lít','Nhận biết ki-lô-gam (kg), lít (l) và thực hành đo lường.'],
+['Phép cộng, phép trừ có nhớ trong phạm vi 100',['Phép cộng có nhớ số có hai chữ số với số có một chữ số','Phép cộng có nhớ số có hai chữ số với số có hai chữ số','Luyện tập chung','Phép trừ có nhớ số có hai chữ số cho số có một chữ số','Phép trừ có nhớ số có hai chữ số cho số có hai chữ số','Luyện tập chung'],'carry = nhớ khi cộng; borrow = mượn khi trừ; tens = hàng chục; ones = hàng đơn vị; sum = tổng','Đặt tính, tính phép cộng và phép trừ có nhớ trong phạm vi 100.'],
+['Làm quen với hình phẳng',['Điểm, đoạn thẳng, đường thẳng, đường cong, ba điểm thẳng hàng','Đường gấp khúc. Hình tứ giác','Thực hành gấp, cắt, ghép, xếp hình','Luyện tập chung'],'point = điểm; line = đường thẳng; segment = đoạn thẳng; curve = đường cong; triangle = tam giác','Nhận biết các yếu tố hình học phẳng cơ bản.'],
+['Ngày – giờ, giờ – phút, ngày – tháng',['Ngày – giờ, giờ – phút','Ngày – tháng','Thực hành xem đồng hồ, xem lịch','Luyện tập chung'],'clock = đồng hồ; hour = giờ; minute = phút; day = ngày; month = tháng; calendar = lịch','Đọc giờ trên đồng hồ và sử dụng lịch.'],
+['Ôn tập học kì I',['Ôn tập phép cộng, phép trừ trong phạm vi 20, 100','Ôn tập hình phẳng','Ôn tập đo lường','Ôn tập chung'],'review = ôn tập; practice = luyện tập; question = câu hỏi; answer = đáp án','Củng cố kiến thức học kì I.'],
+['Phép nhân, phép chia',['Phép nhân','Thừa số, tích','Bảng nhân 2','Bảng nhân 5','Phép chia','Số bị chia, số chia, thương','Bảng chia 2','Bảng chia 5','Luyện tập chung'],'multiplication = phép nhân; division = phép chia; factor = thừa số; product = tích; quotient = thương','Hiểu ý nghĩa phép nhân, phép chia; học bảng nhân và chia 2, 5.'],
+['Làm quen với hình khối',['Khối trụ, khối cầu','Luyện tập chung'],'solid shape = hình khối; cylinder = khối trụ; sphere = khối cầu','Nhận dạng khối trụ và khối cầu qua đồ vật.'],
+['Các số trong phạm vi 1000',['Đơn vị, chục, trăm, nghìn','Các số tròn trăm, tròn chục','So sánh các số tròn trăm, tròn chục','Số có ba chữ số','Viết số thành tổng các trăm, chục, đơn vị','So sánh các số có ba chữ số','Luyện tập chung'],'hundred = trăm; thousand = nghìn; digit = chữ số; compare = so sánh','Đọc, viết, phân tích cấu tạo và so sánh số có ba chữ số.'],
+['Độ dài và đơn vị đo độ dài. Tiền Việt Nam',['Đề-xi-mét. Mét. Ki-lô-mét','Giới thiệu tiền Việt Nam','Thực hành đo độ dài','Luyện tập chung'],'length = độ dài; decimetre = đề-xi-mét; metre = mét; kilometre = ki-lô-mét; money = tiền','Làm quen đơn vị đo độ dài và nhận biết tiền Việt Nam.'],
+['Phép cộng, phép trừ trong phạm vi 1000',['Phép cộng không nhớ trong phạm vi 1000','Phép cộng có nhớ trong phạm vi 1000','Phép trừ không nhớ trong phạm vi 1000','Phép trừ có nhớ trong phạm vi 1000','Luyện tập chung'],'addition = phép cộng; subtraction = phép trừ; calculate = tính','Thực hiện phép cộng, phép trừ trong phạm vi 1000.'],
+['Làm quen với yếu tố thống kê, xác suất',['Thu thập, phân loại, kiểm đếm số liệu','Biểu đồ tranh','Chắc chắn, có thể, không thể','Thực hành thu thập và kiểm đếm số liệu'],'data = dữ liệu; count = đếm; classify = phân loại; chart = biểu đồ; possible = có thể','Thu thập, phân loại, kiểm đếm và đọc biểu đồ tranh.'],
+['Ôn tập cuối năm',['Ôn tập các số trong phạm vi 1000','Ôn tập phép cộng, phép trừ trong phạm vi 100','Ôn tập phép cộng, phép trừ trong phạm vi 1000','Ôn tập phép nhân, phép chia','Ôn tập hình học','Ôn tập đo lường','Ôn tập kiểm đếm số liệu và lựa chọn khả năng','Ôn tập chung'],'revision = ôn tập; geometry = hình học; measurement = đo lường; data = số liệu','Hệ thống kiến thức Toán lớp 2 cuối năm.']
+];
+function tab(id){document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id))}document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function say(s){if(!('speechSynthesis'in window)){alert('Trình duyệt chưa hỗ trợ phát âm.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.82;speechSynthesis.speak(u)}
+function showTopics(){let term=+document.getElementById('term').value,box=document.getElementById('topics');box.innerHTML='';data.forEach((t,i)=>{if((i<7?1:2)!==term)return;let b=document.createElement('button');b.className='topic';b.innerHTML=`<div style="font-size:1.8rem">${['🔢','➕','⚖️','🧮','📐','🕒','🌟','✖️','🧊','💯','📏','🧠','📊','🏆'][i]}</div><strong>Chủ đề ${i+1}: ${t[0]}</strong><span class="muted">${t[1].length} bài học · Xem nội dung →</span>`;b.onclick=()=>detail(i);box.appendChild(b)})}function detail(i){let t=data[i];document.getElementById('detail').innerHTML=`<h3>Chủ đề ${i+1}: ${t[0]}</h3><p><b>Mục tiêu:</b> ${t[3]}</p><h4>📖 Các bài học</h4>${t[1].map(x=>`<div class="lesson">• ${x}</div>`).join('')}<h4>🔤 Từ vựng Việt – Anh</h4><div class="words">${t[2].split('; ').map(x=>`<span class="word">${x}</span>`).join('')}</div>`}document.getElementById('term').onchange=showTopics;showTopics();detail(0);
+let vocab=['number|số','addition|phép cộng','subtraction|phép trừ','plus|cộng','minus|trừ','equals|bằng','sum|tổng','triangle|hình tam giác','circle|hình tròn','square|hình vuông','kilogram|ki-lô-gam','litre|lít','clock|đồng hồ','hour|giờ','minute|phút','multiplication|phép nhân','division|phép chia','hundred|trăm','thousand|nghìn','metre|mét','data|dữ liệu','chart|biểu đồ'];document.getElementById('wordbank').innerHTML=vocab.map(x=>{let a=x.split('|');return `<div class="card"><h3>${a[0]}</h3><p class="muted">${a[1]}</p><button onclick="say('${a[0]}')">🔊 Nghe</button></div>`}).join('');
+const qs=[['12 + 5 = ?', ['17','16','18','15'],0,'12 + 5 = 17.'],['28 - 6 = ?', ['21','22','23','24'],1,'28 - 6 = 22.'],['30 + 40 = ?', ['60','70','80','90'],1,'3 chục + 4 chục = 7 chục.'],['Hình có 3 cạnh là hình gì?', ['Circle','Square','Triangle','Rectangle'],2,'Triangle là hình tam giác.'],['5 × 2 = ?', ['7','8','10','12'],2,'5 nhóm 2 là 10.']];let qi=0,score=0,locked=false;function drawQ(){let q=qs[qi];locked=false;document.getElementById('qcount').textContent=`Câu ${qi+1}/${qs.length} · Điểm: ${score}`;document.getElementById('question').textContent=q[0];document.getElementById('answers').innerHTML=q[1].map((a,i)=>`<button onclick="choose(${i})">${a}</button>`).join('');document.getElementById('feedback').innerHTML='';document.getElementById('next').disabled=true;document.getElementById('next').style.display='inline-block';document.getElementById('again').style.display='none'}function choose(i){if(locked)return;locked=true;let q=qs[qi],ok=i===q[2];if(ok)score++;document.querySelectorAll('#answers button').forEach(b=>b.disabled=true);document.getElementById('feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}">${ok?'🎉 Chính xác!':'💡 Đáp án đúng: '+q[1][q[2]]+'.'} ${q[3]}</div>`;document.getElementById('qcount').textContent=`Câu ${qi+1}/${qs.length} · Điểm: ${score}`;document.getElementById('next').disabled=false}function nextQ(){if(qi<qs.length-1){qi++;drawQ()}else{document.getElementById('question').textContent=`Con đạt ${score}/${qs.length} điểm!`;document.getElementById('answers').innerHTML='';document.getElementById('feedback').innerHTML='<div class="feedback good">Cảm ơn con đã cố gắng. Hãy luyện tập thêm nhé!</div>';document.getElementById('next').style.display='none';document.getElementById('again').style.display='inline-block'}}function restart(){qi=0;score=0;drawQ()}drawQ();
+let a=8,b=6,round=1,correct=0,done=false;function newGame(){a=1+Math.floor(Math.random()*20);b=1+Math.floor(Math.random()*20);done=false;document.getElementById('sum').textContent=`${a} + ${b} = ?`;document.getElementById('answer').value='';document.getElementById('gameFeedback').textContent='';document.getElementById('round').textContent=`Lượt chơi: ${round++}`}function checkGame(){if(done)return;let v=document.getElementById('answer').value;if(v===''){document.getElementById('gameFeedback').textContent='Con hãy nhập kết quả nhé!';return}done=true;if(+v===a+b){correct++;document.getElementById('gameFeedback').textContent='⭐ Chính xác! Giỏi lắm!'}else document.getElementById('gameFeedback').textContent=`Cố gắng nhé! Đáp án là ${a+b}.`;document.getElementById('gameScore').textContent=`Số câu đúng: ${correct}`}newGame();
+</script></body></html>
